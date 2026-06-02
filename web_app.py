@@ -23,13 +23,16 @@ load_dotenv()
 app = Flask(__name__)
 app.secret_key = os.getenv('SECRET_KEY', 'your-secret-key-here')
 
+# Firestore collection shared with main.py — both apps read/write the same data
+TASKS_COLLECTION = "tasks"
+
 # Initialize Firebase/Firestore
 try:
     if not firebase_admin._apps:
         cred = credentials.Certificate(os.getenv("FIREBASE_CREDENTIALS_PATH", "firebase-credentials.json"))
         firebase_admin.initialize_app(cred)
     db = firestore.client()
-    tasks_col = db.collection("tasks")
+    tasks_col = db.collection(TASKS_COLLECTION)
     print("[DEBUG] Firestore connection successful.")
 except Exception as e:
     print(f"[ERROR] Firestore connection failed: {e}")

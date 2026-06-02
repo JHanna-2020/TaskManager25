@@ -22,8 +22,11 @@ if not firebase_admin._apps:
     cred = credentials.Certificate(os.getenv("FIREBASE_CREDENTIALS_PATH", "firebase-credentials.json"))
     firebase_admin.initialize_app(cred)
 
+# Firestore collection shared with web_app.py — both apps read/write the same data
+TASKS_COLLECTION = "tasks"
+
 db_client = firestore.client()
-tasks_col = db_client.collection("tasks")
+tasks_col = db_client.collection(TASKS_COLLECTION)
 
 print("✅ TaskManager started successfully!", file=sys.stderr)
 
